@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>I'm Sorry 💌</title>
+  <style>
+    body {
+      background: linear-gradient(135deg, #ffe6f0, #e6f7ff);
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      flex-direction: column;
+      padding: 20px;
+    }
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      text-align: center;
+      max-width: 400px;
+      animation: float 3s ease-in-out infinite;
+      z-index: 1;
+    }
+    h1 {
+      color: #ff4d6d;
+      font-size: 2.2rem;
+      margin-bottom: 10px;
+    }
+    p {
+      font-size: 1.1rem;
+      color: #444;
+    }
+    .button {
+      margin-top: 15px;
+      background: #ff4d6d;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 30px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .button:hover {
+      background: #e63950;
+    }
+
+    .carousel {
+      margin-top: 25px;
+      width: 300px;
+      height: 200px;
+      overflow: hidden;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+    }
+    .carousel img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+    .carousel img.active {
+      display: block;
+    }
+
+    .gallery {
+      margin-top: 30px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 15px;
+      max-width: 400px;
+    }
+    .gallery img {
+      width: 100%;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .hearts {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .heart {
+      position: absolute;
+      bottom: -20px;
+      color: #ff4d6d;
+      font-size: 20px;
+      animation: rise 6s linear infinite;
+    }
+    @keyframes rise {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-100vh) scale(1.5); opacity: 0; }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>I'm Sorry ❤️</h1>
+    <p>My love, I never meant to hurt you.<br>
+    Please forgive me for my mistake.<br>
+    You mean the world to me 🌎💖<br>
+    I promise to always keep that smile on your face 😊</p>
+    <button class="button">Tap here if you forgive me 💕</button>
+
+    <!-- Meme Carousel -->
+    <div class="carousel">
+      <img src="https://i.imgflip.com/7k0x4t.jpg" alt="Meme 1" class="active">
+      <img src="https://i.imgflip.com/7fv6bc.jpg" alt="Meme 2">
+      <img src="https://i.imgflip.com/7j2n4j.jpg" alt="Meme 3">
+      <img src="https://i.imgflip.com/7eyt4k.jpg" alt="Meme 4">
+    </div>
+
+    <!-- Anime Couple Gallery -->
+    <div class="gallery">
+      <img src="https://i.pinimg.com/564x/2e/c1/bd/2ec1bd8a988469c3cdb2b1bff2c14cfa.jpg" alt="Anime Couple 1">
+      <img src="https://i.pinimg.com/564x/d8/b7/60/d8b7606b1a33a2604c46e8756426d33f.jpg" alt="Anime Couple 2">
+      <img src="https://i.pinimg.com/564x/0a/2c/26/0a2c269da3562f0d4a4e6150a197e37e.jpg" alt="Anime Couple 3">
+      <img src="https://i.pinimg.com/564x/c3/d4/35/c3d435f5c9cf0bbab43b2b82ccf75d69.jpg" alt="Anime Couple 4">
+    </div>
+  </div>
+
+  <div class="hearts"></div>
+
+  <script>
+    // Floating Hearts
+    const heartsContainer = document.querySelector('.hearts');
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.innerHTML = '❤';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.fontSize = Math.random() * 20 + 10 + 'px';
+      heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+      heartsContainer.appendChild(heart);
+      setTimeout(() => heart.remove(), 6000);
+    }
+    setInterval(createHeart, 400);
+
+    // Meme Carousel
+    const memes = document.querySelectorAll('.carousel img');
+    let index = 0;
+    setInterval(() => {
+      memes[index].classList.remove('active');
+      index = (index + 1) % memes.length;
+      memes[index].classList.add('active');
+    }, 2500);
+  </script>
+</body>
+</html>
